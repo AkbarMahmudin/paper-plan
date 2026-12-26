@@ -47,3 +47,15 @@ Hasil Vite berada di `apps/web/dist`; hasil NestJS di `apps/api/dist`. Nx memban
 - Atur `CORS_ORIGIN` ke origin web production. Jika menggunakan origin/API berbeda, konfigurasi `VITE_API_URL` saat proses build.
 
 Persistensikan direktori lokal upload dan email bila memakai filesystem. Proses build dan deployment aktual bergantung pada platform; repo belum mendefinisikan Dockerfile atau pipeline deployment.
+
+## Deploy API ke Vercel
+
+Paket Nest 12 hanya berbentuk ESM, sedangkan beberapa paket ekosistem Nest (misalnya `@nestjs/throttler`) masih CommonJS dan memuatnya lewat `require()`. Runtime Node di Vercel menolak itu (`ERR_REQUIRE_ESM`), sehingga API tidak bisa dideploy dengan builder NestJS bawaan Vercel.
+
+Karena itu API dibundel menjadi satu file ESM dan ditulis dalam format Build Output API (`apps/api/.vercel/output`):
+
+- `src/app.factory.ts` membuat aplikasi Nest tanpa `listen()`; dipakai `main.ts` (server biasa) dan `vercel.ts` (handler Vercel).
+- `scripts/build-vercel.mjs` menjalankan esbuild atas hasil `nest build`, menyalin template email, lalu menulis `.vc-config.json` dan `config.json`.
+- `apps/api/vercel.json` mengatur build command; project Vercel memakai Root Directory `apps/api`, opsi "include source files outside of the Root Directory", dan framework preset **Other**.
+
+Uji lokal tanpa `require()` ESM: `node --no-experimental-require-module` pada bundel di `.vercel/output/functions/api-handler.func/index.mjs`. Migrasi tetap dijalankan dari laptop: `npm run db:migrate:prod -w @repo/api`.
