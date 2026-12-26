@@ -1,0 +1,31 @@
+{
+  "name": "nx-fullstack-starter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Nx monorepo starter: TanStack Router + NestJS + Tailwind CSS + shadcn/ui + shared types",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "nx run-many -t dev --projects=@repo/web,@repo/api",
+    "dev:web": "nx dev @repo/web",
+    "dev:api": "nx dev @repo/api",
+    "build": "nx run-many -t build",
+    "typecheck": "nx run-many -t typecheck",
+    "graph": "nx graph",
+    "format": "prettier --write .",
+    "ui:add": "npm exec --workspace=@repo/ui -- shadcn@4.23.0 add"
+  },
+  "devDependencies": {
+    "@nx/js": "^24.0.4",
+    "@types/node": "^26.6.6",
+    "nx": "24.0.4",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+.nx
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage
+
+var
+*/var

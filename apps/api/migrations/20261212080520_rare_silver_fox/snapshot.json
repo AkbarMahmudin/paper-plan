@@ -1,0 +1,757 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "5a459b57-d5b0-40a5-9fae-39a9939b437c",
+  "prevIds": [
+    "85a018b7-c1ba-43b2-bc28-10ffa9d4a203"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_occurrences"
+      ],
+      "writes": [
+        "s|tbl|public.recurring_occurrences",
+        "n|tbl|public.recurring_occurrences",
+        "e|tbl|public.recurring_occurrences",
+        "n|rel|public.recurring_occurrences",
+        "n|type|public.recurring_occurrences",
+        "n|rel|public.recurring_occurrences_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_rules"
+      ],
+      "writes": [
+        "s|tbl|public.recurring_rules",
+        "n|tbl|public.recurring_rules",
+        "e|tbl|public.recurring_rules",
+        "n|rel|public.recurring_rules",
+        "n|type|public.recurring_rules",
+        "n|rel|public.recurring_rules_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "recurring_occurrences",
+        "recurring_occurrences_rule_due_unique"
+      ],
+      "writes": [
+        "s|idx|public.recurring_occurrences_rule_due_unique",
+        "n|idx|public.recurring_occurrences_rule_due_unique",
+        "e|idx|public.recurring_occurrences_rule_due_unique",
+        "n|rel|public.recurring_occurrences_rule_due_unique"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_occurrences",
+        "n|sch|public",
+        "n|col|public.recurring_occurrences.recurring_id",
+        "n|col|public.recurring_occurrences.due_date"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_occurrences"
+      ],
+      "writes": [
+        "s|fk|public.recurring_occurrences.recurring_occurrences_recurring_id_recurring_rules_id_fkey",
+        "n|fk|public.recurring_occurrences.recurring_occurrences_recurring_id_recurring_rules_id_fkey",
+        "e|fk|public.recurring_occurrences.recurring_occurrences_recurring_id_recurring_rules_id_fkey",
+        "n|con|public.recurring_occurrences.recurring_occurrences_recurring_id_recurring_rules_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_occurrences",
+        "n|sch|public",
+        "n|tbl|public.recurring_rules",
+        "n|sch|public",
+        "n|col|public.recurring_occurrences.recurring_id",
+        "n|col|public.recurring_rules.id",
+        "e|uniqueness|public.recurring_rules.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_occurrences"
+      ],
+      "writes": [
+        "s|fk|public.recurring_occurrences.recurring_occurrences_transaction_id_transactions_id_fkey",
+        "n|fk|public.recurring_occurrences.recurring_occurrences_transaction_id_transactions_id_fkey",
+        "e|fk|public.recurring_occurrences.recurring_occurrences_transaction_id_transactions_id_fkey",
+        "n|con|public.recurring_occurrences.recurring_occurrences_transaction_id_transactions_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_occurrences",
+        "n|sch|public",
+        "n|tbl|public.transactions",
+        "n|sch|public",
+        "n|col|public.recurring_occurrences.transaction_id",
+        "n|col|public.transactions.id",
+        "e|uniqueness|public.transactions.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_occurrences"
+      ],
+      "writes": [
+        "s|fk|public.recurring_occurrences.recurring_occurrences_transfer_id_transfers_id_fkey",
+        "n|fk|public.recurring_occurrences.recurring_occurrences_transfer_id_transfers_id_fkey",
+        "e|fk|public.recurring_occurrences.recurring_occurrences_transfer_id_transfers_id_fkey",
+        "n|con|public.recurring_occurrences.recurring_occurrences_transfer_id_transfers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_occurrences",
+        "n|sch|public",
+        "n|tbl|public.transfers",
+        "n|sch|public",
+        "n|col|public.recurring_occurrences.transfer_id",
+        "n|col|public.transfers.id",
+        "e|uniqueness|public.transfers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_rules"
+      ],
+      "writes": [
+        "s|fk|public.recurring_rules.recurring_rules_source_id_sources_id_fkey",
+        "n|fk|public.recurring_rules.recurring_rules_source_id_sources_id_fkey",
+        "e|fk|public.recurring_rules.recurring_rules_source_id_sources_id_fkey",
+        "n|con|public.recurring_rules.recurring_rules_source_id_sources_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_rules",
+        "n|sch|public",
+        "n|tbl|public.sources",
+        "n|sch|public",
+        "n|col|public.recurring_rules.source_id",
+        "n|col|public.sources.id",
+        "e|uniqueness|public.sources.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_rules"
+      ],
+      "writes": [
+        "s|fk|public.recurring_rules.recurring_rules_to_source_id_sources_id_fkey",
+        "n|fk|public.recurring_rules.recurring_rules_to_source_id_sources_id_fkey",
+        "e|fk|public.recurring_rules.recurring_rules_to_source_id_sources_id_fkey",
+        "n|con|public.recurring_rules.recurring_rules_to_source_id_sources_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_rules",
+        "n|sch|public",
+        "n|tbl|public.sources",
+        "n|sch|public",
+        "n|col|public.recurring_rules.to_source_id",
+        "n|col|public.sources.id",
+        "e|uniqueness|public.sources.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "recurring_rules"
+      ],
+      "writes": [
+        "s|fk|public.recurring_rules.recurring_rules_category_id_categories_id_fkey",
+        "n|fk|public.recurring_rules.recurring_rules_category_id_categories_id_fkey",
+        "e|fk|public.recurring_rules.recurring_rules_category_id_categories_id_fkey",
+        "n|con|public.recurring_rules.recurring_rules_category_id_categories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.recurring_rules",
+        "n|sch|public",
+        "n|tbl|public.categories",
+        "n|sch|public",
+        "n|col|public.recurring_rules.category_id",
+        "n|col|public.categories.id",
+        "e|uniqueness|public.categories.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "recurring_occurrences",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "recurring_rules",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "due_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "status",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "pending_reason",
+        "type": "varchar(40)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "transaction_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "transfer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "type",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "amount",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "source_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "to_source_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "category_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "note",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "frequency",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "mode",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "start_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "end",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "status",
+        "type": "varchar(20)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "next_due_date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "created_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "updated_at",
+        "type": "timestamp",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_occurrences_rule_due_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "recurring_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "due_date",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_occurrences_recurring_id_recurring_rules_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "recurring_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "recurring_rules",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_occurrences_transaction_id_transactions_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "transaction_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "transactions",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_occurrences_transfer_id_transfers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "transfer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "transfers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "recurring_rules_source_id_sources_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "source_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "sources",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "recurring_rules_to_source_id_sources_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "to_source_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "sources",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "recurring_rules_category_id_categories_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "category_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "categories",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "RESTRICT",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_occurrences",
+        "name": "recurring_occurrences_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "recurring_rules",
+        "name": "recurring_rules_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+/* Shared Tailwind + shadcn/ui theme from the UI package */
+@import '@repo/ui/globals.css';
+
+/* Make Tailwind scan this app's source files too */
+@source '../src';
