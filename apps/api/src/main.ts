@@ -1,17 +1,7 @@
-import { NestFactory } from '@nestjs/core';
+import { createApp } from './app.factory.js';
 
 async function bootstrap() {
-  await import('dotenv/config');
-  const { AppModule } = await import('./app.module.js');
-  const app = await NestFactory.create(AppModule, {
-    bodyParser: false,
-  });
-
-  app.setGlobalPrefix('api');
-  app.enableCors({
-    origin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
-    credentials: true,
-  });
+  const app = await createApp();
 
   const port = Number(process.env.PORT ?? 3000);
   await app.listen(port);

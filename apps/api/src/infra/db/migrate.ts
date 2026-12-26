@@ -8,7 +8,7 @@ async function main() {
   if (!url) throw new Error('DATABASE_URL belum di-set');
 
   // From dist/src/infra/db/migrate.js, this resolves to apps/api/migrations regardless of cwd.
-  const migrationsFolder = path.resolve(__dirname, '../../../../migrations');
+  const migrationsFolder = path.resolve(import.meta.dirname, '../../../../migrations');
 
   const pool = new Pool({ connectionString: url, max: 1 });
   try {

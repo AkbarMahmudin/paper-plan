@@ -12,7 +12,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:check": "drizzle-kit check",
     "db:studio": "drizzle-kit studio",
-    "db:migrate:prod": "node --env-file-if-exists=.env dist/src/infra/db/migrate.js"
+    "db:migrate:prod": "node --env-file-if-exists=.env dist/src/infra/db/migrate.js",
+    "build:vercel": "node scripts/build-vercel.mjs"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.29",
@@ -42,6 +43,7 @@
     "@types/node": "26.6.6",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^1.0.0-rc.5",
+    "esbuild": "^0.28.2",
     "typescript": "6.0.3"
   }
 }
