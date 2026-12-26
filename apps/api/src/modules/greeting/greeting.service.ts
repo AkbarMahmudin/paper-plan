@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { Greeting, GreetingQuery } from '@repo/shared-types';
-import { MailersService } from '../../infra/mailers/mailers.service';
+import { MailersService } from '../../infra/mailers/mailers.service.js';
 
 @Injectable()
 export class GreetingService {

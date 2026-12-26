@@ -8,8 +8,8 @@ import {
   TIMEZONE,
 } from '@repo/shared-types';
 import { compareDateOnly, getDateOnlyPeriod } from '@repo/utils';
-import type { Budget as DbBudget, NewBudget } from '../../infra/db/schema';
-import { BudgetRepository } from './budget.repository';
+import type { Budget as DbBudget, NewBudget } from '../../infra/db/schema/index.js';
+import { BudgetRepository } from './budget.repository.js';
 
 @Injectable()
 export class BudgetService {

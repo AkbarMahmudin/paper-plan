@@ -1,6 +1,6 @@
 import { date, integer, pgTable, text, timestamp, uuid, varchar } from 'drizzle-orm/pg-core';
-import { categories } from './category.schema';
-import { sources } from './source.schema';
+import { categories } from './category.schema.js';
+import { sources } from './source.schema.js';
 
 export const transactions = pgTable('transactions', {
   id: uuid('id').primaryKey().defaultRandom(),

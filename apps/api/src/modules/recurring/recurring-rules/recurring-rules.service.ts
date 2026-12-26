@@ -25,8 +25,8 @@ import type {
   RecurringRule as DbRule,
   Transaction as DbTransaction,
   Transfer as DbTransfer,
-} from '../../../infra/db/schema';
-import { RecurringRepository } from '../recurring.repository';
+} from '../../../infra/db/schema/index.js';
+import { RecurringRepository } from '../recurring.repository.js';
 
 @Injectable()
 export class RecurringRulesService {

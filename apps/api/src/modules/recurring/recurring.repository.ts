@@ -3,7 +3,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { ApproveOccurrenceBody, ListOccurrencesQuery } from '@repo/shared-types';
 import { and, count, eq, gte, lte, SQL, sql } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { BaseRepository } from '../../common/interfaces/base.repository';
+import { BaseRepository } from '../../common/interfaces/base.repository.js';
 import {
   NewRecurringRule,
   NewTransaction,
@@ -19,7 +19,7 @@ import {
   transactions,
   Transfer,
   transfers,
-} from '../../infra/db/schema';
+} from '../../infra/db/schema/index.js';
 
 type RepositoryTransaction = Parameters<Parameters<NodePgDatabase['transaction']>[0]>[0];
 

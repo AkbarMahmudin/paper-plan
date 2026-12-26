@@ -3,7 +3,7 @@ import {
   ApproveOccurrenceBody,
   ListOccurrencesQuery,
 } from '@repo/shared-types';
-import { RecurringRulesService } from '../recurring-rules/recurring-rules.service';
+import { RecurringRulesService } from '../recurring-rules/recurring-rules.service.js';
 
 @Injectable()
 export class RecurringOccurrencesService {

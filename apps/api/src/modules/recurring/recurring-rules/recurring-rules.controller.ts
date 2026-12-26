@@ -18,8 +18,8 @@ import {
   ResponseOf,
   UpdateRecurringRuleBody,
 } from '@repo/shared-types';
-import { ZodValidationPipe } from '../../../common/pipes/zod-validation.pipe';
-import { RecurringRulesService } from './recurring-rules.service';
+import { ZodValidationPipe } from '../../../common/pipes/zod-validation.pipe.js';
+import { RecurringRulesService } from './recurring-rules.service.js';
 
 @Controller('recurring-rules')
 @UseGuards(AuthGuard)

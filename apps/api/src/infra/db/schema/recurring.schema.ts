@@ -10,10 +10,10 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
-import { categories } from './category.schema';
-import { sources } from './source.schema';
-import { transactions } from './transaction.schema';
-import { transfers } from './transfer.schema';
+import { categories } from './category.schema.js';
+import { sources } from './source.schema.js';
+import { transactions } from './transaction.schema.js';
+import { transfers } from './transfer.schema.js';
 
 export const recurringRules = pgTable('recurring_rules', {
   id: uuid('id').primaryKey().defaultRandom(),

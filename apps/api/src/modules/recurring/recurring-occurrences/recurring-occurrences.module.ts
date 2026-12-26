@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { RecurringOccurrencesService } from './recurring-occurrences.service';
-import { RecurringOccurrencesController } from './recurring-occurrences.controller';
-import { RecurringRepository } from '../recurring.repository';
-import { RecurringRulesService } from '../recurring-rules/recurring-rules.service';
+import { RecurringOccurrencesService } from './recurring-occurrences.service.js';
+import { RecurringOccurrencesController } from './recurring-occurrences.controller.js';
+import { RecurringRepository } from '../recurring.repository.js';
+import { RecurringRulesService } from '../recurring-rules/recurring-rules.service.js';
 
 @Module({
   controllers: [RecurringOccurrencesController],

@@ -20,7 +20,7 @@ import {
   uploadToDisk,
   type StoredUpload,
 } from '@nestjs/storage';
-import { FileStorageService } from './file-storage.service';
+import { FileStorageService } from './file-storage.service.js';
 
 interface HttpRequest {
   headers: Record<string, string | string[] | undefined>;

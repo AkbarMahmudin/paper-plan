@@ -11,8 +11,8 @@ import {
   UpdateTransactionBody,
 } from '@repo/shared-types';
 import { compareDateOnly, getDateOnlyPeriod } from '@repo/utils';
-import type { Budget as DbBudget, Transaction as DbTransaction } from '../../infra/db/schema';
-import { TransactionRepository } from './transaction.repository';
+import type { Budget as DbBudget, Transaction as DbTransaction } from '../../infra/db/schema/index.js';
+import { TransactionRepository } from './transaction.repository.js';
 
 type BudgetPeriod = { start: string; end: string; index: number };
 

@@ -21,8 +21,8 @@ import {
   ResponseOf,
   UpdateTransactionBody,
 } from '@repo/shared-types';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
-import { TransactionService } from './transaction.service';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
+import { TransactionService } from './transaction.service.js';
 
 @Controller('transactions')
 @UseGuards(AuthGuard)

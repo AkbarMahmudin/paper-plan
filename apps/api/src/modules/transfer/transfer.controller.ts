@@ -12,8 +12,8 @@ import {
   HttpStatus,
   UseGuards,
 } from '@nestjs/common';
-import { TransferService } from './transfer.service';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { TransferService } from './transfer.service.js';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
 import {
   endpoints,
   ResponseOf,

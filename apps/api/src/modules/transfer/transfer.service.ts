@@ -6,8 +6,8 @@ import {
   Transfer,
   UpdateTransferBody,
 } from '@repo/shared-types';
-import { TransferRepository } from './transfer.repository';
-import type { Transfer as DbTransfer } from '../../infra/db/schema';
+import { TransferRepository } from './transfer.repository.js';
+import type { Transfer as DbTransfer } from '../../infra/db/schema/index.js';
 
 @Injectable()
 export class TransferService {

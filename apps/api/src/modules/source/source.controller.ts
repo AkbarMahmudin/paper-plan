@@ -9,8 +9,8 @@ import {
   Query,
   ParseUUIDPipe,
 } from '@nestjs/common';
-import { SourceService } from './source.service';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { SourceService } from './source.service.js';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
 import {
   CreateSourceBody,
   endpoints,

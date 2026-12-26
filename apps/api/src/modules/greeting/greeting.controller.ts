@@ -8,8 +8,8 @@ import {
   ResponseOf,
 } from '@repo/shared-types';
 
-import { GreetingService } from './greeting.service';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { GreetingService } from './greeting.service.js';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 
 @AllowAnonymous()

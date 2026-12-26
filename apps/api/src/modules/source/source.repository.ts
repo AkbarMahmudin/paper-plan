@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { NewSource, Source, sources } from '../../infra/db/schema';
+import { NewSource, Source, sources } from '../../infra/db/schema/index.js';
 import { and, eq, isNull, SQL } from 'drizzle-orm';
 import { ListSourcesQuery } from '@repo/shared-types';
 

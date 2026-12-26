@@ -2490,9 +2490,11 @@ export function ColorPickerFields({
       {menu && (
         <InputGroupAddon align="inline-start" className={FORMAT_ADDON_CLASS}>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<InputGroupButton {...menuProps} />}>
-              {FORMAT_LABELS[shown]}
-              {CHEVRON_ICON}
+            <DropdownMenuTrigger asChild>
+              <InputGroupButton {...menuProps}>
+                {FORMAT_LABELS[shown]}
+                {CHEVRON_ICON}
+              </InputGroupButton>
             </DropdownMenuTrigger>
             {/* A pick's click bubbles through the portal to InputGroupAddon,
                 whose own handler would move focus into a field. */}
@@ -2506,7 +2508,7 @@ export function ColorPickerFields({
                 onValueChange={(next) => setFormat(next as ColorPickerFormat)}
               >
                 {formats.map((item) => (
-                  <DropdownMenuRadioItem key={item} value={item} closeOnClick>
+                  <DropdownMenuRadioItem key={item} value={item}>
                     <span className="w-12 shrink-0 font-medium">{FORMAT_LABELS[item]}</span>
                     <span className="text-muted-foreground truncate text-xs tabular-nums">
                       {formatColor(context.display, item).replace(/^\w+\(|\)$/g, '')}

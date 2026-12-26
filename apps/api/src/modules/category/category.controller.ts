@@ -9,7 +9,7 @@ import {
   Query,
   ParseUUIDPipe,
 } from '@nestjs/common';
-import { CategoryService } from './category.service';
+import { CategoryService } from './category.service.js';
 import {
   CreateCategoryBody,
   endpoints,
@@ -17,7 +17,7 @@ import {
   ResponseOf,
   UpdateCategoryBody,
 } from '@repo/shared-types';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
 
 @Controller('categories')
 export class CategoryController {

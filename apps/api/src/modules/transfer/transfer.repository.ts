@@ -1,6 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { BaseRepository } from '../../common/interfaces/base.repository';
-import { NewTransfer, Source, sources, Transfer, transfers } from '../../infra/db/schema';
+import { BaseRepository } from '../../common/interfaces/base.repository.js';
+import { NewTransfer, Source, sources, Transfer, transfers } from '../../infra/db/schema/index.js';
 import { ListTransfersQuery } from '@repo/shared-types';
 import { and, count, eq, gte, lte, or, SQL, sql } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';

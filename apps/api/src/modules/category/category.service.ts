@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CategoryRepository } from './category.repository';
+import { CategoryRepository } from './category.repository.js';
 import {
   Category,
   CreateCategoryBody,
   ListCategoriesQuery,
   UpdateCategoryBody,
 } from '@repo/shared-types';
-import { Category as DbSource } from '../../infra/db/schema';
+import { Category as DbSource } from '../../infra/db/schema/index.js';
 
 @Injectable()
 export class CategoryService {

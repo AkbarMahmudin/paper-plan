@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { FileMailTransport, FileTemplateEngine, MailModule, SmtpTransport } from '@nestjs/mail';
-import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { MailersService } from './mailers.service';
+import { MailersService } from './mailers.service.js';
 
 const mailTransport =
   process.env.MAIL_TRANSPORT === 'smtp'
@@ -26,7 +26,7 @@ const mailTransport =
     MailModule.forRoot({
       transport: mailTransport,
       templates: new FileTemplateEngine({
-        dir: join(__dirname, 'templates'),
+        dir: fileURLToPath(new URL('./templates', import.meta.url)),
         layout: 'layout',
         cache: process.env.NODE_ENV === 'production',
       }),

@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateSourceBody, ListSourcesQuery, Source, UpdateSourceBody } from '@repo/shared-types';
-import type { Source as DbSource } from '../../infra/db/schema';
-import { SourceRepository } from './source.repository';
+import type { Source as DbSource } from '../../infra/db/schema/index.js';
+import { SourceRepository } from './source.repository.js';
 
 @Injectable()
 export class SourceService {

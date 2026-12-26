@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { FileStorageService } from './file-storage.service';
-import { FileStorageController } from './file-storage.controller';
+import { FileStorageService } from './file-storage.service.js';
+import { FileStorageController } from './file-storage.controller.js';
 import { ConfigService } from '@nestjs/config';
 import { LocalDisk, S3Disk, StorageModule } from '@nestjs/storage';
 import { resolve } from 'node:path';

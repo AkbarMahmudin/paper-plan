@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { SourceService } from './source.service';
-import { SourceController } from './source.controller';
-import { SourceRepository } from './source.repository';
+import { SourceService } from './source.service.js';
+import { SourceController } from './source.controller.js';
+import { SourceRepository } from './source.repository.js';
 
 @Module({
   controllers: [SourceController],

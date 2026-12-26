@@ -15,8 +15,8 @@ import {
   ListOccurrencesQuery,
   ResponseOf,
 } from '@repo/shared-types';
-import { ZodValidationPipe } from '../../../common/pipes/zod-validation.pipe';
-import { RecurringOccurrencesService } from './recurring-occurrences.service';
+import { ZodValidationPipe } from '../../../common/pipes/zod-validation.pipe.js';
+import { RecurringOccurrencesService } from './recurring-occurrences.service.js';
 
 @Controller('recurring-occurrences')
 @UseGuards(AuthGuard)

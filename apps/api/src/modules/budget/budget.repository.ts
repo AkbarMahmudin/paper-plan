@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { and, eq, gte, lte, SQL, sql } from 'drizzle-orm';
-import { BaseRepository } from '../../common/interfaces/base.repository';
-import { Budget, budgets, Category, categories, NewBudget, transactions } from '../../infra/db/schema';
+import { BaseRepository } from '../../common/interfaces/base.repository.js';
+import { Budget, budgets, Category, categories, NewBudget, transactions } from '../../infra/db/schema/index.js';
 import { ListBudgetsQuery } from '@repo/shared-types';
 
 @Injectable()

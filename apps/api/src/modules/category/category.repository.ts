@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { categories, NewCategory, Category, transactions } from '../../infra/db/schema';
+import { categories, NewCategory, Category, transactions } from '../../infra/db/schema/index.js';
 import { and, count, eq, isNotNull, isNull, SQL } from 'drizzle-orm';
-import { BaseRepository } from '../../common/interfaces/base.repository';
+import { BaseRepository } from '../../common/interfaces/base.repository.js';
 import { ListCategoriesQuery } from '@repo/shared-types';
 
 @Injectable()

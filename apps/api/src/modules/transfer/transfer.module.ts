@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { TransferService } from './transfer.service';
-import { TransferController } from './transfer.controller';
-import { TransferRepository } from './transfer.repository';
+import { TransferService } from './transfer.service.js';
+import { TransferController } from './transfer.controller.js';
+import { TransferRepository } from './transfer.repository.js';
 
 @Module({
   controllers: [TransferController],

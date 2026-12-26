@@ -20,8 +20,8 @@ import {
   ResponseOf,
   UpdateBudgetBody,
 } from '@repo/shared-types';
-import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
-import { BudgetService } from './budget.service';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe.js';
+import { BudgetService } from './budget.service.js';
 
 @Controller('budgets')
 @UseGuards(AuthGuard)
