@@ -60,9 +60,11 @@ const navigation = [
 
 export const Route = createRootRoute({
   component: RootLayout,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const { data } = await authClient.getSession();
-    if (!data) throw redirect({ to: '/login' });
+    // The root route also wraps /login, so redirecting there from the root
+    // would repeatedly redirect /login to itself.
+    if (!data && location.pathname !== '/login') throw redirect({ to: '/login' });
     return { session: data };
   },
 });
@@ -71,6 +73,11 @@ function RootLayout() {
   const { session } = Route.useRouteContext();
   const location = useLocation();
   const navigate = useNavigate();
+
+  // Keep the public login route outside the authenticated application shell.
+  if (location.pathname === '/login') return <Outlet />;
+
+  if (!session) return <Outlet />;
 
   async function handleSignOut() {
     await authClient.signOut();
