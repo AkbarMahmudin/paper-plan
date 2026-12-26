@@ -6,13 +6,50 @@
 // require(). Vercel's Node runtime rejects that (ERR_REQUIRE_ESM). Inlining all
 // dependencies removes every runtime require() into node_modules.
 import { build } from 'esbuild';
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputDir = path.join(root, '.vercel', 'output');
 const funcDir = path.join(outputDir, 'functions', 'api-handler.func');
+
+// @thallesp/nestjs-better-auth loads `express` and `qs` at runtime through
+// createRequire(), which esbuild cannot follow, so they would be missing from
+// the bundle. Rewrite those loads to static imports so they are bundled.
+const bundleBetterAuthRequires = {
+  name: 'bundle-better-auth-requires',
+  setup(build) {
+    build.onLoad(
+      { filter: /[\\/]@thallesp[\\/]nestjs-better-auth[\\/]dist[\\/]index\.mjs$/ },
+      async ({ path: file }) => {
+        const source = await readFile(file, 'utf8');
+        const pattern = /createRequire\(import\.meta\.url\)/g;
+        const count = source.match(pattern)?.length ?? 0;
+        if (count !== 2) {
+          throw new Error(
+            `Expected 2 createRequire(import.meta.url) calls in ${file}, found ${count}. ` +
+              'The package changed; update scripts/build-vercel.mjs.',
+          );
+        }
+        const prelude = [
+          "import __bundledExpress from 'express';",
+          "import __bundledQs from 'qs';",
+          'const __bundledModules = { express: __bundledExpress, qs: __bundledQs };',
+          'const __bundledRequire = (name) => {',
+          '  if (name in __bundledModules) return __bundledModules[name];',
+          "  throw new Error('Module not bundled: ' + name);",
+          '};',
+        ].join('\n');
+        return {
+          contents: `${prelude}\n${source.replace(pattern, '__bundledRequire')}`,
+          loader: 'js',
+          resolveDir: path.dirname(file),
+        };
+      },
+    );
+  },
+};
 
 await rm(outputDir, { recursive: true, force: true });
 await mkdir(funcDir, { recursive: true });
@@ -21,6 +58,7 @@ await build({
   entryPoints: [path.join(root, 'dist', 'src', 'vercel.js')],
   outfile: path.join(funcDir, 'index.mjs'),
   bundle: true,
+  plugins: [bundleBetterAuthRequires],
   platform: 'node',
   format: 'esm',
   target: 'node22',
